@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: python
+  name: py-deploypment
   labels:
     app: python
 spec:
@@ -9,6 +9,7 @@ spec:
   selector:
     matchLabels:
       app: python
+
   template:
     metadata:
       labels:
@@ -17,30 +18,32 @@ spec:
       containers:
       - name: python
         image: py-service:latest
+        imagePullPolicy: Never
         ports:
         - containerPort: 80
 
 ---
 
-
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: python
+  name: go-deploypment
   labels:
-    app: python
+    app: go
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: python
+      app: go
+
   template:
     metadata:
       labels:
-        app: python
+        app: go
     spec:
       containers:
-      - name: python
-        image: py-service:latest
+      - name: go
+        image: go-service:latest
+        imagePullPolicy: Never
         ports:
         - containerPort: 80
