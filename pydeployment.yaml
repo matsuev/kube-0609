@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: py-deployment
+spec:
+  selector:
+    matchLabels:
+      app: py
+  replicas: 3 # tells deployment to run 2 pods matching the template
+  template:
+    metadata:
+      labels:
+        app: py
+    spec:
+      containers:
+      - name: python
+        image: py-app:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8080
